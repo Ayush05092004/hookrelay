@@ -1,0 +1,14 @@
+{
+  "name": "hookrelay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fault-tolerant Webhook & Async Job Queue Platform with Exponential Backoff, DLQ Replay, HMAC Signing, and Rate Limiting",
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "dev:api": "npm --prefix apps/api run start:dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "test:api": "npm --prefix apps/api test",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build"
+  }
+}
