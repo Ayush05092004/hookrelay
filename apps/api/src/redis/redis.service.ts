@@ -21,7 +21,11 @@ export class RedisService implements OnModuleDestroy {
   }
 
   getConnectionOptions() {
-    const redisUrl = this.config.get<string>('REDIS_URL');
+    const rawRedisUrl = this.config.get<string>('REDIS_URL');
+    const redisUrl = rawRedisUrl
+      ?.trim()
+      .replace(/^=+/, '')
+      .replace(/^["']|["']$/g, '');
     if (redisUrl) {
       const parsed = new URL(redisUrl);
       return {
