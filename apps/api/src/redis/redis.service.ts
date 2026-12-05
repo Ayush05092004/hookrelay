@@ -13,12 +13,7 @@ export class RedisService implements OnModuleDestroy {
   private readonly client: Redis;
 
   constructor(private readonly config: ConfigService) {
-    this.client = new Redis({
-      host: this.config.get<string>('REDIS_HOST', 'localhost'),
-      port: Number(this.config.get<number>('REDIS_PORT', 6379)),
-      password: this.config.get<string>('REDIS_PASSWORD') || undefined,
-      maxRetriesPerRequest: null,
-    });
+    this.client = new Redis(this.getConnectionOptions());
   }
 
   getClient(): Redis {
@@ -26,6 +21,19 @@ export class RedisService implements OnModuleDestroy {
   }
 
   getConnectionOptions() {
+    const redisUrl = this.config.get<string>('REDIS_URL');
+    if (redisUrl) {
+      const parsed = new URL(redisUrl);
+      return {
+        host: parsed.hostname,
+        port: Number(parsed.port || 6379),
+        username: parsed.username || undefined,
+        password: parsed.password || undefined,
+        tls: parsed.protocol === 'rediss:' ? {} : undefined,
+        maxRetriesPerRequest: null,
+      };
+    }
+
     return {
       host: this.config.get<string>('REDIS_HOST', 'localhost'),
       port: Number(this.config.get<number>('REDIS_PORT', 6379)),
